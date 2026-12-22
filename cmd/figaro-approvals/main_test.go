@@ -72,19 +72,19 @@ func TestAuditFileIsPrivateAndAppendOnly(t *testing.T) {
 	}
 }
 
-func TestLocalDoorFollowsTheDaemonsRuntimeDir(t *testing.T) {
+func TestLocalEndpointFollowsTheDaemonsRuntimeDir(t *testing.T) {
 	t.Setenv("FIGARO_TROUPE", "")
 	t.Setenv("FIGARO_RUNTIME_DIR", "")
 	t.Setenv("XDG_RUNTIME_DIR", "/run/user/7")
-	if ep, _ := localDoor(); ep != transport.UnixEndpoint("/run/user/7/figaro/angelus.sock") {
-		t.Fatalf("door %+v", ep)
+	if ep, _ := localEndpoint(); ep != transport.UnixEndpoint("/run/user/7/figaro/angelus.sock") {
+		t.Fatalf("endpoint %+v", ep)
 	}
 	t.Setenv("FIGARO_RUNTIME_DIR", "/tmp/rt")
-	if ep, _ := localDoor(); ep != transport.UnixEndpoint("/tmp/rt/angelus.sock") {
-		t.Fatalf("door %+v", ep)
+	if ep, _ := localEndpoint(); ep != transport.UnixEndpoint("/tmp/rt/angelus.sock") {
+		t.Fatalf("endpoint %+v", ep)
 	}
 	t.Setenv("FIGARO_TROUPE", "home")
-	if _, err := localDoor(); err == nil {
+	if _, err := localEndpoint(); err == nil {
 		t.Fatal("a troupe was accepted: this binary acts on the local daemon only")
 	}
 }
@@ -98,7 +98,7 @@ func TestDaemonFormsReadsAndWritesWithCompareAndSet(t *testing.T) {
 	}
 	defer d.Close()
 	d.Seed(map[string]map[string]json.RawMessage{role: {"mantra": json.RawMessage(`"rule"`)}}, map[string]uint64{role: 4})
-	f := daemonForms{door: transport.UnixEndpoint(filepath.Join(d.RuntimeDir, "angelus.sock"))}
+	f := daemonForms{endpoint: transport.UnixEndpoint(filepath.Join(d.RuntimeDir, "angelus.sock"))}
 	ctx := context.Background()
 	snap, v, err := f.Read(ctx, role)
 	if err != nil || v != 4 {

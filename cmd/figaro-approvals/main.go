@@ -97,7 +97,7 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
-	door, err := localDoor()
+	endpoint, err := localEndpoint()
 	if err != nil {
 		return err
 	}
@@ -107,7 +107,7 @@ func run(args []string) error {
 	}
 	defer audit.Close()
 	d := &approvals.Decider{
-		Forms: daemonForms{door: door},
+		Forms: daemonForms{endpoint: endpoint},
 		Audit: approvals.NewAudit(io.MultiWriter(audit, os.Stdout)),
 		Now:   time.Now,
 	}
@@ -174,7 +174,7 @@ func openAudit(path string) (*os.File, error) {
 	return os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 }
 
-func localDoor() (transport.Endpoint, error) {
+func localEndpoint() (transport.Endpoint, error) {
 	if t := strings.TrimSpace(os.Getenv("FIGARO_TROUPE")); t != "" {
 		return transport.Endpoint{}, fmt.Errorf("FIGARO_TROUPE=%s: figaro-approvals acts on the local daemon only", t)
 	}
@@ -189,10 +189,10 @@ func localDoor() (transport.Endpoint, error) {
 	return transport.UnixEndpoint(filepath.Join(dir, "angelus.sock")), nil
 }
 
-type daemonForms struct{ door transport.Endpoint }
+type daemonForms struct{ endpoint transport.Endpoint }
 
 func (d daemonForms) aria(ctx context.Context, id string) (*sdk.Aria, error) {
-	a, err := sdk.DialAngelus(d.door)
+	a, err := sdk.DialAngelus(d.endpoint)
 	if err != nil {
 		return nil, err
 	}
@@ -204,7 +204,7 @@ func (d daemonForms) aria(ctx context.Context, id string) (*sdk.Aria, error) {
 	if resp.FigaroID != id {
 		return nil, fmt.Errorf("%s resolved to %s: refusing to act on another form", id, resp.FigaroID)
 	}
-	return sdk.DialAria(sdk.Addr{Endpoint: d.door, ID: resp.FigaroID}, nil)
+	return sdk.DialAria(sdk.Addr{Endpoint: d.endpoint, ID: resp.FigaroID}, nil)
 }
 
 func (d daemonForms) Read(ctx context.Context, id string) (form.Snapshot, uint64, error) {
