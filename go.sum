@@ -2,8 +2,8 @@ github.com/coder/websocket v1.8.14 h1:9L0p0iKiNOibykf283eHkKUHHrpG7f65OE3BhhO7v9
 github.com/coder/websocket v1.8.14/go.mod h1:NX3SzP+inril6yawo5CQXx8+fk145lPDC6pumgx0mVg=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/jack-work/figaro v0.102.1 h1:jsAsv1X+vpXx6tMpYfJVEtUWdS82bwkVkLQNw8rJCU0=
-github.com/jack-work/figaro v0.102.1/go.mod h1:vpSn9H9gTAL1cFZCfkPeLAECVfPcIOLH0XWeP0odRfk=
+github.com/jack-work/figaro v0.104.6 h1:WO9pDzs25YKdfSexkaOWXhdfcPi42ow14mpXGfjt8b4=
+github.com/jack-work/figaro v0.104.6/go.mod h1:Yb6wOaLrHlbDIBc7fxgZH77ahd9zk4QgAWizFTfnyZQ=
 github.com/jack-work/jkrpc v0.1.0 h1:qx03oLiVLuCL/2j3MDy0KLPvGs0Soja/oaQ4YlM9cVg=
 github.com/jack-work/jkrpc v0.1.0/go.mod h1:eY1OORs32+NWXRfbMPaX2q7jg58/7kDPB/PyoKJXZcY=
 github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=

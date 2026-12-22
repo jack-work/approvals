@@ -20,7 +20,7 @@
           pname = "figaro-approvals";
           version = "0.1.0";
           src = self;
-          vendorHash = "sha256-fSQvlt/9k59AHesK5uXUuTSyyn1SWZ2OrKCMNZRMuOI=";
+          vendorHash = "sha256-o3dRJYliLNFe1j0pzyDJYX3z3+5ZyvovAdeDf82hAYM=";
           env.CGO_ENABLED = 0;
           ldflags = [
             "-s"

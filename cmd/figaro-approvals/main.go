@@ -204,7 +204,7 @@ func (d daemonForms) aria(ctx context.Context, id string) (*sdk.Aria, error) {
 	if resp.FigaroID != id {
 		return nil, fmt.Errorf("%s resolved to %s: refusing to act on another form", id, resp.FigaroID)
 	}
-	return sdk.DialAria(sdk.Addr{Door: d.door, ID: resp.FigaroID}, nil)
+	return sdk.DialAria(sdk.Addr{Endpoint: d.door, ID: resp.FigaroID}, nil)
 }
 
 func (d daemonForms) Read(ctx context.Context, id string) (form.Snapshot, uint64, error) {
